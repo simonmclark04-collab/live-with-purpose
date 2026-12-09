@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Joy | Live With Purpose</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #dff2ff, #fff5d6);
+            color: #34495e;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+
+        .navigation {
+            background-color: #174567;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navigation a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navigation a:hover {
+            color: #ffda62;
+        }
+
+        /* Game Container */
+
+        .game-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sun {
+            font-size: 55px;
+        }
+
+        h1 {
+            color: #174567;
+            font-size: 48px;
+            margin: 10px 0;
+        }
+
+        h2 {
+            color: #174567;
+            line-height: 1.5;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 17px;
+        }
+
+        .gold-line {
+            width: 75px;
+            height: 4px;
+            background-color: #ffda62;
+            margin: 20px auto;
+        }
+
+        /* Scoreboard */
+
+        .scoreboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #174567;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        /* Progress Bar */
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .progress-track {
+            height: 12px;
+            background-color: #cbdde8;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #174567;
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        /* Question Card */
+
+        .question-card {
+            background-color: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .category {
+            display: inline-block;
+            background-color: #fff3c4;
+            color: #806019;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .instruction {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        /* Answer Buttons */
+
+        .answer-button {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            margin: 12px 0;
+            border: 2px solid #dce5eb;
+            border-radius: 10px;
+            background-color: #f4f9fc;
+            color: #34495e;
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.6;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .answer-button:hover:not(:disabled) {
+            border-color: #174567;
+            background-color: #dff2ff;
+            transform: translateY(-2px);
+        }
+
+        .answer-button:disabled {
+            cursor: default;
+        }
+
+        .answer-button.correct {
+            background-color: #e3f5e7;
+            border-color: #4c9960;
+            color: #256b38;
+        }
+
+        .answer-button.incorrect {
+            background-color: #fce7e7;
+            border-color: #d66b6b;
+            color: #a33c3c;
+        }
+
+        /* Feedback */
+
+        .feedback {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f4f9fc;
+            border-left: 4px solid #174567;
+            border-radius: 6px;
+            line-height: 1.7;
+        }
+
+        .feedback h3 {
+            margin-top: 0;
+        }
+
+        .feedback-positive {
+            color: #256b38;
+        }
+
+        .feedback-negative {
+            color: #a66a18;
+        }
+
+        /* Main Buttons */
+
+        .main-button {
+            display: block;
+            width: 100%;
+            background-color: #174567;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .main-button:hover {
+            background-color: #28678f;
+        }
+
+        .secondary-button {
+            background-color: #fff3c4;
+            color: #174567;
+        }
+
+        .secondary-button:hover {
+            background-color: #ffda62;
+        }
+
+        /* Results Screen */
+
+        .results {
+            text-align: center;
+            background-color: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .result-icon {
+            font-size: 65px;
+        }
+
+        .final-score {
+            font-size: 60px;
+            font-weight: bold;
+            color: #174567;
+            margin: 20px 0;
+        }
+
+        .results p {
+            line-height: 1.8;
+        }
+
+        .result-details {
+            background-color: #dff2ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* Mobile Design */
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .game-container {
+                margin: 15px auto;
+                padding: 15px;
+            }
+
+            .question-card,
+            .results {
+                padding: 22px;
+            }
+
+            .answer-button {
+                padding: 15px;
+                font-size: 15px;
+            }
+
+            .stat-number {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <div class="navigation">
+        <a href="index.html">Live With Purpose</a>
+        <a href="fromscratch.html">← Back to Finding Joy</a>
+    </div>
+
+    <main class="game-container">
+
+        <!-- Game Header -->
+
+        <div class="game-header">
+            <div class="sun">☀️</div>
+            <h1>Choose Joy</h1>
+            <div class="gold-line"></div>
+            <p class="subtitle">
+                Small choices. Meaningful changes.
+            </p>
+            <p>
+                Choose the response that best supports
+                lasting happiness and a purposeful life.
+            </p>
+        </div>
+
+        <!-- Main Game -->
+
+        <div id="game">
+
+            <div class="scoreboard">
+
+                <div class="stat">
+                    <div class="stat-number" id="score">0</div>
+                    <div class="stat-label">Score</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-number" id="streak">0</div>
+                    <div class="stat-label">Current Streak</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-number" id="bestStreak">0</div>
+                    <div class="stat-label">Best Streak</div>
+                </div>
+
+            </div>
+
+            <div class="progress-info">
+                <span id="questionNumber">Question 1 of 15</span>
+                <span id="progressPercent">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <div class="question-card">
+
+                <div class="category" id="category"></div>
+
+                <h2 id="scenario"></h2>
+
+                <p class="instruction">
+                    What would you choose?
+                </p>
+
+                <div id="answers"></div>
+
+                <div class="feedback hidden"
+                     id="feedback"
+                     aria-live="polite">
+
+                    <h3 id="feedbackTitle"></h3>
+                    <p id="explanation"></p>
+
+                </div>
+
+                <button class="main-button hidden"
+                        id="nextButton"
+                        onclick="nextQuestion()">
+                    Next Scenario →
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Final Results -->
+
+        <div class="results hidden" id="results">
+
+            <div class="result-icon" id="resultIcon">🏆</div>
+
+            <h2 id="resultTitle"></h2>
+
+            <div class="final-score" id="finalScore"></div>
+
+            <p id="resultMessage"></p>
+
+            <div class="result-details">
+
+                <p>
+                    <strong>Accuracy:</strong>
+                    <span id="accuracy"></span>
+                </p>
+
+                <p>
+                    <strong>Best Streak:</strong>
+                    <span id="finalStreak"></span>
+                </p>
+
+            </div>
+
+            <p>
+                Living with purpose isn't about being perfect.
+                It's about making meaningful choices and
+                becoming a little better each day.
+            </p>
+
+            <button class="main-button" onclick="startGame()">
+                Play Again
+            </button>
+
+            <a class="main-button secondary-button"
+               href="fromscratch.html">
+                Return to Finding Joy
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        Copyright &copy; 2026 Simon Clark | Live With Purpose
+    </footer>
+
+    <script>
+
+        // All 15 game scenarios
+
+        const questions = [
+
+            {
+                category: "Gratitude",
+                scenario: "You scroll through social media and notice that your friends seem to be having more exciting lives than you.",
+                correct: "Take a break and reflect on the good things happening in your own life.",
+                incorrect: "Use their posts as a measure of how successful your own life should be.",
+                explanation: "Gratitude helps us appreciate our own experiences rather than constantly comparing ourselves to others."
+            },
+
+            {
+                category: "Personal Growth",
+                scenario: "You studied hard for an exam but received a disappointing grade.",
+                correct: "Review your mistakes and develop a better study strategy.",
+                incorrect: "Move on without reviewing the exam so you don't have to think about the disappointment.",
+                explanation: "A growth mindset allows us to learn from setbacks instead of letting them define us."
+            },
+
+            {
+                category: "Service",
+                scenario: "You've had a stressful day, and a friend reaches out because they're struggling.",
+                correct: "Offer to listen if you have the capacity, or arrange a time to talk later.",
+                incorrect: "Ignore the message and assume someone else will help them.",
+                explanation: "Supporting others while respecting our own limits can strengthen relationships and create meaningful connections."
+            },
+
+            {
+                category: "Faith",
+                scenario: "You're worried about your future career and don't know which direction to take.",
+                correct: "Pray for guidance, explore your options, and take a meaningful next step.",
+                incorrect: "Wait until you feel completely certain before taking any action.",
+                explanation: "Faith does not require knowing every answer. We can trust God while actively working toward our goals."
+            },
+
+            {
+                category: "Relationships",
+                scenario: "You're eating dinner with your family when several notifications appear on your phone.",
+                correct: "Put your phone away and enjoy the conversation.",
+                incorrect: "Keep checking your phone while trying to participate in the conversation.",
+                explanation: "Giving people our full attention helps build stronger and more meaningful relationships."
+            },
+
+            {
+                category: "Personal Growth",
+                scenario: "You have an important exam tomorrow, but your friends invite you to stay out late.",
+                correct: "Spend a little time with them if possible, then prioritize studying and sleep.",
+                incorrect: "Stay out late because missing one social event might mean missing out on something important.",
+                explanation: "Balancing relationships with responsibilities supports both short-term enjoyment and long-term well-being."
+            },
+
+            {
+                category: "Relationships",
+                scenario: "Someone you've been dating tells you they don't want to continue the relationship.",
+                correct: "Respect their decision, allow yourself to feel disappointed, and move forward.",
+                incorrect: "Keep trying to convince them to change their mind so you can avoid the disappointment.",
+                explanation: "Accepting what we cannot control and respecting other people's choices helps us develop emotional resilience."
+            },
+
+            {
+                category: "Gratitude",
+                scenario: "Your roommate receives an internship offer that you were also hoping to receive.",
+                correct: "Congratulate them and continue pursuing your own opportunities.",
+                incorrect: "Distance yourself from them until you receive an equally impressive opportunity.",
+                explanation: "Celebrating other people's success allows us to strengthen relationships without diminishing our own worth."
+            },
+
+            {
+                category: "Faith",
+                scenario: "You've been praying about a difficult situation, but it hasn't improved yet.",
+                correct: "Continue exercising faith while seeking support and taking practical steps.",
+                incorrect: "Assume that because the situation hasn't changed, your efforts and prayers have been pointless.",
+                explanation: "Faith can provide strength and peace even when our circumstances do not immediately change."
+            },
+
+            {
+                category: "Service",
+                scenario: "You notice someone sitting alone at a social event where everyone else seems to know each other.",
+                correct: "Introduce yourself and invite them into the conversation.",
+                incorrect: "Stay with your friends and assume the person probably prefers being alone.",
+                explanation: "Small acts of kindness can help others feel included and create opportunities for meaningful friendships."
+            },
+
+            {
+                category: "Personal Growth",
+                scenario: "You've missed several workouts and feel like you've ruined your fitness routine.",
+                correct: "Start again with a manageable workout and rebuild your consistency.",
+                incorrect: "Wait until next month so you can restart with a completely perfect routine.",
+                explanation: "Consistency matters more than perfection. Small actions today are often more valuable than perfect plans for tomorrow."
+            },
+
+            {
+                category: "Relationships",
+                scenario: "A close friend makes a comment that hurts your feelings, but you aren't sure they meant it that way.",
+                correct: "Talk with them privately and explain how the comment made you feel.",
+                incorrect: "Avoid bringing it up and gradually spend less time with them.",
+                explanation: "Honest and respectful communication can prevent misunderstandings from damaging important relationships."
+            },
+
+            {
+                category: "Gratitude",
+                scenario: "You're having a difficult week, and someone suggests writing down things you're grateful for.",
+                correct: "Acknowledge your difficulties while also recognizing a few positive things in your life.",
+                incorrect: "Decide gratitude isn't worthwhile until your problems are resolved.",
+                explanation: "Gratitude does not mean ignoring difficult emotions. It means recognizing that good things can exist alongside challenges."
+            },
+
+            {
+                category: "Service",
+                scenario: "You have a free Saturday morning and learn about a local volunteer opportunity.",
+                correct: "Consider giving some of your time while still making room for rest and responsibilities.",
+                incorrect: "Dismiss the opportunity because it doesn't directly benefit your personal goals.",
+                explanation: "Serving others can create a sense of meaning, connection, and contribution beyond our individual achievements."
+            },
+
+            {
+                category: "Faith",
+                scenario: "You've made a mistake that goes against your personal values and feel disappointed in yourself.",
+                correct: "Take responsibility, seek forgiveness through Jesus Christ, and work to improve.",
+                incorrect: "Let the mistake define your character and assume meaningful change is unlikely.",
+                explanation: "Repentance and the Atonement of Jesus Christ offer hope, forgiveness, and opportunities for personal growth."
+            }
+
+        ];
+
+        // Game variables
+
+        let gameQuestions = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let streak = 0;
+        let bestStreak = 0;
+        let answered = false;
+
+        // Randomize an array using the Fisher-Yates shuffle
+
+        function shuffle(array) {
+
+            const shuffled = [...array];
+
+            for (let i = shuffled.length - 1; i > 0; i--) {
+
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [shuffled[i], shuffled[j]] =
+                [shuffled[j], shuffled[i]];
+
+            }
+
+            return shuffled;
+
+        }
+
+        // Start or restart the game
+
+        function startGame() {
+
+            gameQuestions = shuffle(questions);
+
+            currentQuestion = 0;
+            score = 0;
+            streak = 0;
+            bestStreak = 0;
+            answered = false;
+
+            document.getElementById("game")
+                .classList.remove("hidden");
+
+            document.getElementById("results")
+                .classList.add("hidden");
+
+            updateScoreboard();
+            showQuestion();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+        // Display the current scenario
+
+        function showQuestion() {
+
+            answered = false;
+
+            const question = gameQuestions[currentQuestion];
+
+            document.getElementById("category")
+                .textContent = question.category;
+
+            document.getElementById("scenario")
+                .textContent = question.scenario;
+
+            document.getElementById("questionNumber")
+                .textContent =
+                `Question ${currentQuestion + 1} of ${gameQuestions.length}`;
+
+            document.getElementById("feedback")
+                .classList.add("hidden");
+
+            document.getElementById("nextButton")
+                .classList.add("hidden");
+
+            const answers = shuffle([
+                {
+                    text: question.correct,
+                    correct: true
+                },
+                {
+                    text: question.incorrect,
+                    correct: false
+                }
+            ]);
+
+            const answerContainer =
+                document.getElementById("answers");
+
+            answerContainer.innerHTML = "";
+
+            answers.forEach((answer, index) => {
+
+                const button = document.createElement("button");
+
+                button.className = "answer-button";
+
+                button.textContent =
+                    `${index === 0 ? "A" : "B"}. ${answer.text}`;
+
+                button.dataset.correct = answer.correct;
+
+                button.onclick = function() {
+                    selectAnswer(answer.correct, button);
+                };
+
+                answerContainer.appendChild(button);
+
+            });
+
+            updateProgress(currentQuestion);
+
+        }
+
+        // Process the player's answer
+
+        function selectAnswer(isCorrect, selectedButton) {
+
+            if (answered) {
+                return;
+            }
+
+            answered = true;
+
+            const question = gameQuestions[currentQuestion];
+
+            const buttons =
+                document.querySelectorAll(".answer-button");
+
+            buttons.forEach(button => {
+
+                button.disabled = true;
+
+                if (button.dataset.correct === "true") {
+                    button.classList.add("correct");
+                }
+
+            });
+
+            const feedbackTitle =
+                document.getElementById("feedbackTitle");
+
+            if (isCorrect) {
+
+                score++;
+                streak++;
+
+                bestStreak = Math.max(bestStreak, streak);
+
+                feedbackTitle.textContent = "✓ Great choice!";
+
+                feedbackTitle.className = "feedback-positive";
+
+            } else {
+
+                streak = 0;
+
+                selectedButton.classList.add("incorrect");
+
+                feedbackTitle.textContent =
+                    "Something to consider...";
+
+                feedbackTitle.className = "feedback-negative";
+
+            }
+
+            document.getElementById("explanation")
+                .textContent = question.explanation;
+
+            document.getElementById("feedback")
+                .classList.remove("hidden");
+
+            const nextButton =
+                document.getElementById("nextButton");
+
+            nextButton.classList.remove("hidden");
+
+            if (currentQuestion === gameQuestions.length - 1) {
+
+                nextButton.textContent = "See My Results →";
+
+            } else {
+
+                nextButton.textContent = "Next Scenario →";
+
+            }
+
+            updateScoreboard();
+            updateProgress(currentQuestion + 1);
+
+        }
+
+        // Update the scoreboard
+
+        function updateScoreboard() {
+
+            document.getElementById("score")
+                .textContent = score;
+
+            document.getElementById("streak")
+                .textContent = streak;
+
+            document.getElementById("bestStreak")
+                .textContent = bestStreak;
+
+        }
+
+        // Update the progress bar
+
+        function updateProgress(completed) {
+
+            const percentage = Math.round(
+                completed / gameQuestions.length * 100
+            );
+
+            document.getElementById("progressBar")
+                .style.width = percentage + "%";
+
+            document.getElementById("progressPercent")
+                .textContent = percentage + "%";
+
+        }
+
+        // Move to the next question
+
+        function nextQuestion() {
+
+            if (!answered) {
+                return;
+            }
+
+            currentQuestion++;
+
+            if (currentQuestion < gameQuestions.length) {
+
+                showQuestion();
+
+            } else {
+
+                showResults();
+
+            }
+
+        }
+
+        // Display final results
+
+        function showResults() {
+
+            document.getElementById("game")
+                .classList.add("hidden");
+
+            document.getElementById("results")
+                .classList.remove("hidden");
+
+            const percentage = Math.round(
+                score / gameQuestions.length * 100
+            );
+
+            document.getElementById("finalScore")
+                .textContent =
+                `${score} / ${gameQuestions.length}`;
+
+            document.getElementById("accuracy")
+                .textContent = percentage + "%";
+
+            document.getElementById("finalStreak")
+                .textContent = bestStreak;
+
+            let title;
+            let message;
+            let icon;
+
+            if (score === 15) {
+
+                title = "Purposeful Living Champion!";
+                icon = "🏆";
+
+                message =
+                    "Perfect score! You demonstrated a strong " +
+                    "understanding of the everyday choices " +
+                    "that can contribute to a meaningful life.";
+
+            } else if (score >= 12) {
+
+                title = "Joy Seeker!";
+                icon = "🌟";
+
+                message =
+                    "Excellent work! You recognized most of " +
+                    "the choices that support lasting happiness " +
+                    "and meaningful personal growth.";
+
+            } else if (score >= 8) {
+
+                title = "Growing With Purpose!";
+                icon = "🌱";
+
+                message =
+                    "You're making progress! Consider how you " +
+                    "can apply these principles to your own " +
+                    "everyday decisions.";
+
+            } else {
+
+                title = "A New Beginning!";
+                icon = "☀️";
+
+                message =
+                    "Every day is an opportunity to grow. " +
+                    "Take what you've learned and try applying " +
+                    "one new principle in your life.";
+
+            }
+
+            document.getElementById("resultTitle")
+                .textContent = title;
+
+            document.getElementById("resultMessage")
+                .textContent = message;
+
+            document.getElementById("resultIcon")
+                .textContent = icon;
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+        // Automatically start the game when the page loads
+
+        startGame();
+
+    </script>
+
+</body>
+</html>

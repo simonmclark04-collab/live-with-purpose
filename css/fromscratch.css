@@ -1,0 +1,247 @@
+
+/* General Page Styling */
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f4f9fc;
+    color: #34495e;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.8;
+}
+
+/* Navigation */
+.navigation {
+    background-color: #174567;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-links a:hover {
+    color: #ffda62;
+}
+
+/* Hero Section */
+.hero {
+    background-color: #dff2ff;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero h1 {
+    color: #174567;
+    font-size: 55px;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.gold-line {
+    background-color: #ffda62;
+    width: 75px;
+    height: 4px;
+    margin: 20px auto;
+}
+
+/* Main Content */
+.main-content {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section {
+    background-color: white;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+h2 {
+    color: #174567;
+    font-size: 28px;
+    line-height: 1.4;
+    margin-top: 0;
+}
+
+h3 {
+    color: #174567;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+/* Nature Photograph */
+.nature-image {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.image-caption {
+    color: #687b8c;
+    text-align: center;
+    font-style: italic;
+    font-size: 14px;
+}
+
+/* Five Principles */
+.principles {
+    padding-left: 30px;
+}
+
+.principles > li {
+    padding: 10px 15px 25px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #dce5eb;
+}
+
+.principles > li::marker {
+    color: #174567;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.principles ul {
+    padding-left: 25px;
+}
+
+/* Scripture Section */
+.quote-box {
+    background-color: #dff2ff;
+    border-left: 5px solid #ffda62;
+    padding: 35px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.quote-box p {
+    margin-bottom: 0;
+}
+
+/* Buttons */
+.button {
+    display: inline-block;
+    background-color: #174567;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.button:hover {
+    background-color: #28678f;
+}
+
+/* Web Application Section */
+.game-section {
+    background-color: #fff3c4;
+    text-align: center;
+    padding: 45px 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+/* Back to Top */
+.back-to-top {
+    text-align: center;
+    padding: 20px;
+}
+
+.back-to-top a {
+    color: #174567;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Footer */
+.footer {
+    background-color: #174567;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Mobile Layout */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .section {
+        padding: 22px;
+    }
+
+    .navigation {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+}
+/* Embedded YouTube Video */
+
+.video-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+/* Interactive Tableau Dashboard */
+
+.tableauPlaceholder {
+    width: 100%;
+    max-width: 100%;
+    overflow: auto;
+    margin: 25px auto;
+}
+
+tableau-viz {
+    display: block;
+    max-width: 100%;
+    margin: 25px auto;
+}

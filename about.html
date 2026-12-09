@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Simon Clark">
+
+    <title>Simon Clark | Résumé</title>
+
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+
+    <!-- Custom Résumé Styling -->
+    <style>
+        body {
+            font-family: "Open Sans", Arial, sans-serif;
+            background-color: #ffffff;
+            color: #34495e;
+            font-size: 16px;
+        }
+
+        .resume-header {
+            background-color: #174567;
+            color: white;
+            text-align: center;
+            padding: 140px 20px 65px;
+            margin-bottom: 50px;
+        }
+
+        .resume-header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .resume-header p {
+            margin: 10px 0;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 4px;
+            background-color: #ffda62;
+            margin: 20px auto;
+        }
+
+        .resume-container {
+            max-width: 850px;
+            margin: auto;
+            padding: 0 25px;
+        }
+
+        .resume-section {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #dce5eb;
+        }
+
+        .resume-section h2 {
+            color: #174567;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .resume-section h3 {
+            color: #174567;
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        .resume-section p {
+            margin: 12px 0;
+            line-height: 1.8;
+        }
+
+        .resume-section li {
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+
+        .details {
+            color: #687b8c;
+            font-size: 14px;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 12px;
+        }
+
+        .skill {
+            background-color: #dff2ff;
+            color: #174567;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .purpose-box {
+            background-color: #fff5d6;
+            border-left: 5px solid #ffda62;
+            padding: 25px;
+            border-radius: 6px;
+            margin-bottom: 50px;
+        }
+
+        .purpose-box h2 {
+            color: #174567;
+            font-size: 24px;
+        }
+
+        .purpose-box p {
+            margin: 12px 0;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+        }
+        .profile-photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 50%;
+    border: 4px solid #ffda62;
+    margin-bottom: 25px;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+        <div class="container px-4 px-lg-5">
+
+            <a class="navbar-brand" href="index.html">
+                Live With Purpose
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarResponsive"
+                aria-controls="navbarResponsive"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+                Menu
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto py-4 py-lg-0">
+
+                    <li class="nav-item">
+                        <a class="nav-link px-lg-3 py-3 py-lg-4"
+                           href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-lg-3 py-3 py-lg-4"
+                           href="about.html">Résumé</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-lg-3 py-3 py-lg-4"
+                           href="fromscratch.html">Finding Joy</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Résumé Header -->
+    <header class="resume-header">
+        <img src="assets/img/FaceShot.webp"
+     alt="Portrait of Simon Clark"
+     class="profile-photo">
+
+        <h1>Simon Clark</h1>
+
+        <div class="gold-line"></div>
+
+        <p>BYU Student | Licensed Real Estate Agent</p>
+
+        <p>Utah, United States</p>
+
+    </header>
+
+    <main class="resume-container">
+
+        <!-- Professional Profile -->
+        <section class="resume-section">
+
+            <h2>Professional Profile</h2>
+
+            <p>
+                I am a motivated student at Brigham Young University
+                with interests in business, real estate, leadership,
+                and personal development. I enjoy solving problems,
+                working with people, and finding opportunities to
+                learn and grow both personally and professionally.
+            </p>
+
+        </section>
+
+        <!-- Education -->
+        <section class="resume-section">
+
+            <h2>Education</h2>
+
+            <h3>Brigham Young University</h3>
+
+            <p class="details">
+                Provo, Utah | Current Undergraduate Student
+            </p>
+
+            <ul>
+                <li>Global Supply Chain Management coursework</li>
+                <li>Information Systems coursework</li>
+                <li>Business Finance coursework</li>
+                <li>Data analysis and business problem-solving</li>
+            </ul>
+
+        </section>
+
+        <!-- Professional Experience -->
+        <section class="resume-section">
+
+            <h2>Professional Experience</h2>
+
+            <h3>Licensed Real Estate Agent</h3>
+
+            <p class="details">
+                Real Brokerage | Utah
+            </p>
+
+            <ul>
+                <li>
+                    Research residential properties and local
+                    real estate market conditions.
+                </li>
+
+                <li>
+                    Communicate with prospective clients and
+                    identify their real estate needs.
+                </li>
+
+                <li>
+                    Analyze property listings, pricing,
+                    and purchasing opportunities.
+                </li>
+
+                <li>
+                    Apply knowledge of real estate contracts,
+                    financing, and transaction processes.
+                </li>
+            </ul>
+
+        </section>
+
+        <!-- Technical and Professional Skills -->
+        <section class="resume-section">
+
+            <h2>Skills</h2>
+
+            <div class="skill-grid">
+
+                <div class="skill">Microsoft Excel</div>
+                <div class="skill">Tableau</div>
+                <div class="skill">SQL</div>
+                <div class="skill">VBA</div>
+                <div class="skill">Data Analysis</div>
+                <div class="skill">Market Research</div>
+                <div class="skill">Communication</div>
+                <div class="skill">Problem Solving</div>
+                <div class="skill">Teamwork</div>
+                <div class="skill">Time Management</div>
+                <div class="skill">Real Estate</div>
+                <div class="skill">Adaptability</div>
+
+            </div>
+
+        </section>
+
+        <!-- Volunteer Experience -->
+        <section class="resume-section">
+
+            <h2>Volunteer &amp; Service Experience</h2>
+
+            <h3>Missionary Service</h3>
+
+            <p class="details">
+                The Church of Jesus Christ of Latter-day Saints
+            </p>
+
+            <ul>
+                <li>
+                    Developed interpersonal communication
+                    and relationship-building skills.
+                </li>
+
+                <li>
+                    Participated in service and community
+                    outreach opportunities.
+                </li>
+
+                <li>
+                    Strengthened personal discipline,
+                    adaptability, and teamwork.
+                </li>
+            </ul>
+
+            <br>
+
+            <h3>International Service Experience</h3>
+
+            <p class="details">Thailand</p>
+
+            <ul>
+                <li>Participated in an international service project.</li>
+                <li>Gained experience working across cultural differences.</li>
+            </ul>
+
+        </section>
+
+        <!-- Personal Values -->
+        <div class="purpose-box">
+
+            <h2>What Drives Me</h2>
+
+            <p>
+                I believe that success is not just about what
+                we accomplish, but who we become and who we
+                help along the way.
+            </p>
+
+            <p>
+                My goal is to continually improve, build meaningful
+                relationships, serve others, and approach every
+                opportunity with integrity and purpose.
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-top">
+
+        <div class="small text-muted">
+            Copyright &copy; 2026 Simon Clark | Live With Purpose
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/scripts.js"></script>
+
+</body>
+</html>
