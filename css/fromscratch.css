@@ -245,3 +245,20 @@ tableau-viz {
     max-width: 100%;
     margin: 25px auto;
 }
+/* Canyon Background Image */
+
+.hero {
+    background-image: linear-gradient(
+        rgba(0, 0, 0, 0.35),
+        rgba(0, 0, 0, 0.35)
+    ), url('../assets/img/Canyon.webp');
+    background-size: cover;
+    background-position: center;
+    padding: 120px 20px;
+    color: white;
+}
+
+.hero h1 {
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
